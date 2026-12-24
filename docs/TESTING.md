@@ -3393,3 +3393,8 @@ skips `wg0`. The same rule, in the same template, passed `nft -c` on Surrey's ke
 check (`nft-wg-only.nft ok`, 2026-11-22); on 2026-12-23 Surrey's SSH host key had changed, so
 it was not used.
 
+Released: `make publish`, `make image` and `make publish-image` at the tag. The release holds
+all eight files (image 547 MB); `releases/latest` serves `install.sh` with `v0.7.1` and the
+Imager manifest naming the v0.7.1 image, which downloads. Lyman (in the field, v0.7.0) takes
+it with `sudo palm-gw upgrade` on site.
+
