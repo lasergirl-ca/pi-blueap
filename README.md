@@ -6,10 +6,10 @@ and gets routed, NAT'd internet over Bluetooth (Serial Port, LAN Access or Dial-
 profile, all PPP over RFCOMM). Pocket PCs, Android phones and laptops get the same through
 Bluetooth PAN. Palms are firewalled away from the home LAN unless you allow a host.
 
-**Status: v0.7.0.** Pairing, PPP, PAN, the firewall, the setup wizard, the .deb, the one-line
+**Status: v0.7.1.** Pairing, PPP, PAN, the firewall, the setup wizard, the .deb, the one-line
 installer, the image, the web UI and the Palm app work on a Pi 5 with a real Palm T|X. New in
 0.7.0: the Palm network can go through a WireGuard tunnel, with the same guards as your LAN
-(D-069). **Not yet tested:** a Pi 4 (D-041), a LifeDrive, and the Palm app's full checklist on
+(D-069); 0.7.1 tightens what comes back in through it (D-077). **Not yet tested:** a Pi 4 (D-041), a LifeDrive, and the Palm app's full checklist on
 the T|X (D-070). See
 [PLAN.md](PLAN.md) for the specification and [docs/TESTING.md](docs/TESTING.md) for what has
 been verified.
