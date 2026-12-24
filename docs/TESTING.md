@@ -3385,3 +3385,11 @@ Lyman stays on the tunnel, full and fail closed. Surrey stays without one (AS393
   with rules 4241 and 4242 and table 4242 as before; `wg down` and `wg up` now answer with the
   state after the change.
 
+### v0.7.1: WireGuard's forward rule (D-077), 2026-12-23
+
+`TestWGFirewall` checks `iifname "wg0" ct state != { established, related } counter drop comment
+"wg->in"`, with the tunnel's exit still after `palm->rfc1918`. `TestWanted` checks the web UI
+skips `wg0`. The same rule, in the same template, passed `nft -c` on Surrey's kernel in the 4G branch's
+check (`nft-wg-only.nft ok`, 2026-11-22); on 2026-12-23 Surrey's SSH host key had changed, so
+it was not used.
+

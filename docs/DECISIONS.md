@@ -1355,6 +1355,18 @@ connection, "firewall it as a WAN". This is not in PLAN.md. docs/MOBILE.md has t
 It is tested on a third Pi 5, since Lyman is in the field and Surrey's 1.5 A supply is too weak
 (Zoe, 2026-11-22). Nothing is built yet.
 
+### D-077: v0.7.1: only replies come in from the WireGuard tunnel
+
+A review of the 4G branch (2026-11-22) found that WireGuard's forward rule, as released in
+v0.7.0, was too narrow: `wg->palm` dropped only new connections from the tunnel into the Palm
+network. Anything else the peer's side sent to the Pi to forward (to the home LAN, or
+conntrack-invalid packets to the Palms) passed the base chain's `policy accept`. Only the
+tunnel's peer could do that, not the open internet, but it is a gap. v0.7.1 makes it
+`wg->in`, `ct state != { established, related } drop`, whatever the destination, and keeps the
+web UI from listening on the tunnel's address (it relied on `wg->pi` alone). Zoe chose
+(2026-12-23) to release it on its own, ahead of the 4G work. Lyman, in the field on v0.7.0,
+takes it with `sudo palm-gw upgrade` on site.
+
 ## Hardware observations
 
 ### The T|X's "Serial: timeout (0x0305)", 2026-11-12 (D-050's open item)

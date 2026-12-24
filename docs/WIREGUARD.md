@@ -17,7 +17,8 @@ T|X (TESTING.md). The design below is how it is built.
 - **Now:** `palm-gwctl wg` shows it; `wg up` and `wg down` change it until the next boot.
   The Palm app has the same on its Internet screen, in the WireGuard menu.
 - **Guards:** a Palm reaches a private host behind the tunnel only through a rule on the
-  Firewall page, as on your LAN; nothing on the far side can connect to a Palm or to the Pi.
+  Firewall page, as on your LAN; nothing on the far side can connect to a Palm, the home LAN or
+  the Pi.
 
 ## Goal
 
@@ -105,16 +106,21 @@ oifname "{{UPLINK}}" accept                               # only when on_down = 
 counter drop comment "palm->other"
 ```
 
-Nothing may start a connection from the tunnel into the Palm network, so a concentrator that
-routes 10.42.0.0/24 back to the Pi still cannot reach a Palm:
+Only replies come in from the tunnel: nothing the far side starts reaches a Palm, the home LAN or
+anything else the Pi forwards to (D-077), and nothing reaches the Pi itself:
 
 ```
-chain forward { …
-    iifname "wg0" oifname { "ppp*", "{{BRIDGE}}" } ct state new counter drop comment "wg->palm"
+chain forward { ...
+    iifname "wg0" ct state != { established, related } counter drop comment "wg->in"
+}
+chain input { ...
+    iifname "wg0" ct state new counter drop comment "wg->pi"
 }
 ```
 
-The firewall page and `palm-gwctl firewall counters` show `wg->palm` with the other drops.
+The web UI never listens on the tunnel's address either.
+
+The firewall page and `palm-gwctl firewall counters` show `wg->in` and `wg->pi` with the other drops.
 
 ### 4. When the tunnel is down
 
